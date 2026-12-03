@@ -1,0 +1,43 @@
+import java.io.*;
+import java.util.*;
+import java.text.*;
+import java.math.*;
+import java.util.regex.*;
+
+class Main {
+
+    public static void main(String[] args) {
+        /* Enter your code here. Read input from STDIN. Print output to STDOUT. Your class should be named Solution. */
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        while( t-- > 0){
+            int n= sc.nextInt();
+            String s= sc.next();
+            boolean possible =  true;
+            int i=0;
+            while(i<n){
+                if(s.charAt(i) == 'W'){
+                    i++;
+                    continue;
+                }
+                boolean hasB = false;
+                boolean hasR = false;
+                while (i < n && s.charAt(i) != 'W'){
+                    if (s.charAt(i) == 'B'){
+                        hasB = true;
+                    }
+                    if (s.charAt(i) == 'R'){
+                        hasR = true;
+                    }
+                    i++;
+                }
+                if (!hasB || !hasR){
+                    possible = false;
+                    break;
+                }
+            }
+            System.out.println(possible ? "YES" : "NO");
+        }
+        sc.close();
+    }
+}
